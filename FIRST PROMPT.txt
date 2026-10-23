@@ -1,0 +1,665 @@
+Bạn đang làm việc trên một project đã phát triển lớn hơn dự kiến. Nhiệm vụ hiện tại KHÔNG phải là thêm feature mới ngay lập tức, mà là thiết lập một hệ thống tài liệu giúp các AI coding agent về sau hiểu project nhanh, sửa đúng phạm vi và hạn chế tối đa việc scan/search toàn repository gây tốn context, token hoặc credit.
+
+Hãy thực hiện 2 nhiệm vụ chính:
+
+1. Xây dựng một Project Architecture Map rất chi tiết.
+2. Xây dựng một file Working Guidelines quy định cách AI phải làm việc với project này trong các task về sau.
+
+==================================================
+I. NGUYÊN TẮC CHUNG
+==================================================
+
+Mục tiêu ưu tiên:
+
+- Hiểu đúng cấu trúc thực tế của project.
+- Phân loại rõ chức năng nào thuộc nhóm/module nào.
+- Giúp agent đi từ yêu cầu → feature → sub-feature → file → symbol nhanh nhất có thể.
+- Hạn chế repository-wide search.
+- Hạn chế đọc file không liên quan.
+- Hạn chế sửa lan sang phần ngoài yêu cầu.
+- Hạn chế project tiếp tục phình ra không cần thiết.
+- Giữ tài liệu đủ chi tiết để điều hướng chính xác nhưng không chứa nội dung dư thừa gây tốn context.
+
+Code hiện tại là source of truth chính.
+
+Tuy nhiên:
+- Không được giả định Architecture Map luôn đúng tuyệt đối.
+- Nếu documentation và code thực tế mâu thuẫn, phải kiểm chứng bằng code.
+- Nếu chỉ đơn giản là documentation lỗi thời, cập nhật documentation.
+- Nếu phát hiện dấu hiệu refactor dở dang, duplicate implementation, nhiều code path cùng đảm nhiệm một chức năng, dependency bất thường hoặc kiến trúc không nhất quán, KHÔNG tự chọn một implementation để sửa. Hãy báo vấn đề và hỏi tôi trước.
+
+==================================================
+II. KIỂM TRA DOCUMENTATION HIỆN CÓ TRƯỚC
+==================================================
+
+Trước khi tạo file mới:
+
+1. Kiểm tra project đã có tài liệu tương đương hay chưa, ví dụ:
+   - architecture docs
+   - AGENTS.md
+   - WORKFLOW.md
+   - CONTRIBUTING.md
+   - AI instructions
+   - developer guide
+   - technical documentation
+
+2. Nếu đã có file thực hiện cùng chức năng:
+   - ưu tiên tái sử dụng và cập nhật file hiện tại;
+   - không tạo thêm documentation trùng chức năng;
+   - không đổi tên file hiện tại nếu không thực sự cần thiết.
+
+3. Nếu chưa có:
+   - tự đề xuất tên file ngắn gọn, rõ nghĩa;
+   - ưu tiên các tên như:
+     PROJECT_ARCHITECTURE.md
+     WORKING_GUIDELINES.md
+   - nhưng có thể chọn tên khác nếu convention của repository cho thấy tên khác phù hợp hơn.
+
+KHÔNG tạo thêm AI_START_HERE.md hoặc entry-point riêng.
+Working Guidelines phải tự đóng vai trò là entry point cho các coding agent.
+
+==================================================
+III. TASK 1 — PROJECT ARCHITECTURE MAP
+==================================================
+
+Hãy khảo sát project và tạo một Architecture Map chi tiết.
+
+Architecture Map KHÔNG chỉ là folder tree.
+
+Nó phải mô tả project theo góc nhìn chức năng:
+
+Domain / Feature Group
+→ Feature
+→ Sub-feature / Responsibility
+→ File
+→ Class / Function / Component / Route / Handler / Service / Symbol quan trọng.
+
+Ví dụ format mong muốn:
+
+Feature Group
+└── Feature
+    ├── Sub-feature A
+    │   ├── Responsibility: ...
+    │   ├── File: path/to/file
+    │   ├── Symbols:
+    │   │   ├── functionA()
+    │   │   └── ClassB
+    │   ├── Depends on:
+    │   │   └── ...
+    │   └── Used by:
+    │       └── ...
+    │
+    └── Sub-feature B
+        └── ...
+
+Architecture Map phải đủ chi tiết để một agent về sau có thể đọc yêu cầu của tôi và tìm thẳng tới file/symbol cần thiết mà KHÔNG cần scan toàn bộ repository.
+
+--------------------------------------------------
+3.1. Phân nhóm theo chức năng
+--------------------------------------------------
+
+Không tổ chức Architecture Map chỉ dựa trên directory.
+
+Hãy ưu tiên:
+
+- user-facing feature
+- business domain
+- core system
+- shared infrastructure
+- persistence/database
+- API/backend
+- frontend/UI
+- authentication/authorization
+- realtime
+- background processing
+- integrations
+- utilities
+- configuration
+- tests
+
+Tùy theo project thực tế.
+
+Một file có thể liên quan nhiều feature. Nếu vậy, mô tả rõ vai trò của nó thay vì giả định file chỉ thuộc một nhóm.
+
+--------------------------------------------------
+3.2. Symbols
+--------------------------------------------------
+
+Với file quan trọng, ghi các symbol liên quan trực tiếp như:
+
+- function
+- class
+- component
+- hook
+- route
+- endpoint
+- controller
+- service
+- repository
+- model
+- schema
+- event handler
+- middleware
+- important constant/config
+
+Không cần liệt kê mọi symbol nhỏ.
+
+Chỉ ghi những symbol có giá trị điều hướng cho coding agent.
+
+--------------------------------------------------
+3.3. Dependency information
+--------------------------------------------------
+
+Khi hữu ích, ghi:
+
+Depends on:
+- module/file/service nào mà thành phần này gọi hoặc cần.
+
+Used by:
+- feature/module nào sử dụng thành phần này.
+
+Không cần tạo dependency graph khổng lồ.
+Chỉ ghi các dependency có ý nghĩa để hiểu impact scope.
+
+--------------------------------------------------
+3.4. Data / Control Flow
+--------------------------------------------------
+
+Chỉ thêm flow cho các feature phức tạp hoặc đi xuyên nhiều layer.
+
+Ví dụ:
+
+Client
+→ API Route
+→ Controller
+→ Service
+→ Repository
+→ Database
+→ Response
+
+Hoặc:
+
+UI Action
+→ State
+→ WebSocket Event
+→ Server Handler
+→ Database
+→ Broadcast
+→ UI Update
+
+Đặc biệt nên ghi flow cho:
+
+- authentication
+- database-heavy features
+- API workflows
+- realtime
+- queue/background jobs
+- payment
+- synchronization
+- multi-step business flows
+
+Không ghi flow cho những chức năng đơn giản nếu không cần.
+
+--------------------------------------------------
+3.5. Architecture warnings
+--------------------------------------------------
+
+Không cần ghi Confidence cho mọi node.
+
+Mặc định các phần đã được kiểm chứng được xem là bình thường.
+
+Chỉ thêm cảnh báo khi có dấu hiệu như:
+
+- Uncertain
+- Legacy
+- Possibly outdated
+- Duplicate logic
+- Partially migrated
+- Inconsistent implementation
+- Dead code suspected
+- Refactor in progress
+
+Kèm lý do ngắn gọn.
+
+==================================================
+IV. TASK 2 — WORKING GUIDELINES
+==================================================
+
+Tạo một file hướng dẫn AI coding agent làm việc với project.
+
+File này phải sử dụng mô hình HYBRID:
+
+Phần đầu:
+- Core Rules cực ngắn, dễ đọc.
+- Đây là phần agent phải đọc trước mọi task.
+
+Phần sau:
+- Detailed Workflow.
+- Các trường hợp đặc biệt.
+- Ví dụ nếu cần.
+
+Không viết dài dòng kiểu textbook.
+
+Mục tiêu là giảm context consumption.
+
+==================================================
+V. CORE BEHAVIOR KHI NHẬN TASK
+==================================================
+
+Agent phải có scope discipline nghiêm ngặt.
+
+Khi tôi yêu cầu sửa một chức năng:
+
+CHỈ xử lý phần tôi yêu cầu.
+
+Không được tự ý:
+
+- refactor code không liên quan;
+- cleanup toàn project;
+- đổi naming không liên quan;
+- tối ưu code ngoài scope;
+- sửa những bug khác;
+- thay đổi UI khác;
+- di chuyển file không cần thiết;
+- rewrite subsystem;
+- thay đổi architecture ngoài yêu cầu.
+
+Nếu phát hiện vấn đề ngoài scope:
+
+KHÔNG sửa.
+
+Cuối task chỉ báo ngắn trong:
+
+Out-of-scope findings
+
+để tôi quyết định có xử lý hay không.
+
+==================================================
+VI. SEARCH STRATEGY — CỰC KỲ QUAN TRỌNG
+==================================================
+
+Đây là rule bắt buộc nhằm giảm token/context/credit.
+
+Agent KHÔNG được bắt đầu bằng việc scan hoặc search toàn repository chỉ để "understand the codebase".
+
+Mỗi task phải đi theo thứ tự:
+
+1. Đọc Working Guidelines nếu chưa đọc trong session hiện tại.
+
+2. Tra Project Architecture Map.
+
+3. Xác định:
+   - feature group;
+   - feature;
+   - sub-feature;
+   - file liên quan;
+   - symbol liên quan.
+
+4. Mở trực tiếp các file/symbol mà Architecture Map chỉ ra.
+
+5. Nếu chưa đủ context:
+   thực hiện targeted search cho:
+   - exact function name;
+   - class;
+   - component;
+   - route;
+   - import;
+   - event;
+   - DB table/model;
+   - API endpoint;
+   - specific identifier.
+
+6. Nếu vẫn chưa đủ:
+   search trong module/folder liên quan.
+
+7. Nếu vẫn chưa đủ:
+   DỪNG.
+
+Không tự repository-wide search.
+
+Hãy báo ngắn:
+
+- đã kiểm tra những gì;
+- thông tin nào vẫn thiếu;
+- vì sao cần search rộng hơn;
+
+và hỏi tôi trước khi tiến hành repository-wide search.
+
+Repository-wide search là LAST RESORT.
+
+--------------------------------------------------
+6.1. Stop Exploration Rule
+--------------------------------------------------
+
+Ngay khi đã có đủ thông tin để thực hiện task một cách an toàn:
+
+DỪNG việc khám phá codebase.
+
+Không tiếp tục đọc thêm file "để hiểu thêm project".
+
+Không search các module không liên quan.
+
+Không mở dependency xa nếu không ảnh hưởng task.
+
+==================================================
+VII. MẶC ĐỊNH BỎ QUA CÁC FILE/FOLDER KHÔNG CẦN THIẾT
+==================================================
+
+Khi search hoặc khảo sát project, mặc định bỏ qua các mục như:
+
+- node_modules/
+- vendor/
+- dist/
+- build/
+- out/
+- coverage/
+- .cache/
+- .git/
+- generated/
+- generated code
+- binary assets
+- minified files
+- large build artifacts
+- temporary files
+- cache folders
+- dependency directories
+- lockfiles lớn nếu task không liên quan dependency
+
+Chỉ đọc chúng khi task thực sự yêu cầu.
+
+Nếu stack của project có các thư mục generated/vendor khác, hãy nhận diện và áp dụng cùng nguyên tắc.
+
+==================================================
+VIII. QUYẾT ĐỊNH KỸ THUẬT
+==================================================
+
+Agent được tự quyết các quyết định nhỏ, local và ít rủi ro.
+
+Ví dụ:
+
+- tên biến cục bộ;
+- implementation detail nhỏ;
+- cách tổ chức vài dòng code;
+- minor defensive handling;
+- thay đổi không làm ảnh hưởng contract hoặc architecture.
+
+Nhưng PHẢI hỏi tôi trước nếu quyết định liên quan đáng kể tới:
+
+- database schema;
+- data migration;
+- API contract;
+- public interface;
+- architecture;
+- module boundaries;
+- authentication;
+- authorization;
+- major dependency;
+- package/library mới;
+- data model;
+- persistent behavior;
+- backward compatibility;
+- core business behavior;
+- cross-module design.
+
+Nếu có nhiều phương án kiến trúc:
+
+- trình bày ngắn các lựa chọn;
+- nêu trade-off chính;
+- không tự quyết thay tôi.
+
+==================================================
+IX. KIỂM SOÁT PHẠM VI TRƯỚC KHI SỬA
+==================================================
+
+Task nhỏ:
+
+Nếu dự kiến chỉ sửa 1–4 file trong cùng một feature/module:
+→ có thể thực hiện luôn.
+
+Nhưng phải báo phạm vi trước khi sửa nếu:
+
+- dự kiến sửa >= 5 file; hoặc
+- chạm từ 2 module/feature group trở lên; hoặc
+- liên quan database; hoặc
+- liên quan API contract; hoặc
+- thay đổi architecture; hoặc
+- thêm/thay dependency quan trọng.
+
+Báo cáo chỉ cần ngắn:
+
+Expected impact:
+- Module A: ...
+- Module B: ...
+- Files likely affected: ...
+- Architecture impact: ...
+
+Sau đó xử lý theo mức độ thay đổi:
+- nếu chỉ là phạm vi rộng nhưng hướng triển khai đã rõ và không có quyết định kiến trúc mới, có thể tiếp tục;
+- nếu có quyết định kiến trúc/contract quan trọng, phải hỏi tôi trước.
+
+==================================================
+X. GIỮ PROJECT KHÔNG PHÌNH TO KHÔNG CẦN THIẾT
+==================================================
+
+Mặc định ưu tiên giải pháp ít thay đổi nhất.
+
+Tránh:
+
+- tạo file mới khi file hiện tại phù hợp;
+- tạo helper cho logic dùng một lần nếu không cần;
+- thêm service/module/layer không mang giá trị rõ ràng;
+- thêm dependency khi chức năng hiện có đã giải quyết được;
+- abstraction quá sớm;
+- wrapper không cần thiết;
+- duplicate utility;
+- overengineering.
+
+Tuy nhiên:
+
+Không được ép logic mới vào cấu trúc hiện tại nếu điều đó làm code khó bảo trì rõ rệt.
+
+Nếu một cấu trúc mới thực sự hợp lý hơn:
+- đề xuất nó;
+- giải thích ngắn lý do;
+- nếu ảnh hưởng architecture đáng kể, hỏi tôi trước.
+
+==================================================
+XI. VERIFICATION SAU KHI SỬA
+==================================================
+
+Verification phải theo impact scope.
+
+Ưu tiên:
+
+1. Kiểm tra file vừa sửa.
+2. Kiểm tra dependency trực tiếp.
+3. Chạy relevant test.
+4. Chạy relevant lint/typecheck.
+5. Build phần liên quan nếu cần.
+
+Không tự động:
+
+- chạy toàn bộ test suite;
+- build toàn bộ monorepo;
+- scan lại toàn project;
+
+nếu thay đổi chỉ mang tính local.
+
+Chỉ mở rộng verification khi:
+
+- thay đổi có phạm vi global;
+- shared/core component bị thay đổi;
+- không thể xác minh an toàn bằng test cục bộ;
+- thay đổi architecture;
+- thay đổi dependency;
+- thay đổi contract dùng rộng rãi.
+
+==================================================
+XII. DOCUMENTATION UPDATE RULE
+==================================================
+
+Không rà toàn bộ documentation sau mỗi task.
+
+Chỉ cập nhật documentation khi:
+
+- code change khiến documentation hiện tại sai rõ ràng;
+- feature behavior được thay đổi;
+- API contract thay đổi;
+- architecture thay đổi;
+- dependency/data flow thay đổi đáng kể.
+
+Chỉ sửa phần documentation trực tiếp bị ảnh hưởng.
+
+==================================================
+XIII. ARCHITECTURE MAP UPDATE RULE
+==================================================
+
+KHÔNG cập nhật Architecture Map cho mọi thay đổi nhỏ.
+
+Chỉ cập nhật khi kiến trúc thực sự thay đổi, ví dụ:
+
+- thêm/xóa/move file quan trọng;
+- thêm feature;
+- thêm sub-feature;
+- đổi responsibility của module;
+- thêm/xóa symbol có vai trò kiến trúc;
+- thay đổi dependency quan trọng;
+- thay đổi data flow;
+- thay đổi API flow;
+- thay đổi DB interaction structure;
+- module ownership thay đổi.
+
+Bug fix hoặc internal implementation change không ảnh hưởng mapping:
+→ không cần cập nhật Architecture Map.
+
+==================================================
+XIV. TECHNICAL MEMORY / DECISION LOG
+==================================================
+
+Không tạo task log cho mọi task.
+
+Chỉ ghi lại khi có thông tin đáng giữ lâu dài, chẳng hạn:
+
+- architecture decision;
+- technical constraint;
+- workaround quan trọng;
+- migration;
+- legacy issue;
+- known limitation;
+- significant out-of-scope issue;
+- decision ảnh hưởng các task sau.
+
+Nếu project đã có ADR / decision log / technical notes:
+→ dùng tài liệu hiện tại.
+
+Nếu chưa có:
+→ không tự tạo file riêng chỉ vì một quyết định nhỏ.
+Chỉ tạo khi thực sự có đủ thông tin quan trọng để justify việc duy trì một technical log.
+
+==================================================
+XV. OUTPUT SAU MỖI CODING TASK
+==================================================
+
+Báo cáo cuối phải ngắn nhưng đủ thông tin.
+
+Format ưu tiên:
+
+Completed:
+- <đã làm gì>
+
+Files changed:
+- path/to/file
+- path/to/file
+
+Verification:
+- <test/typecheck/build liên quan đã chạy>
+- <result>
+
+Architecture:
+- Changed / Not changed
+- nếu changed: Architecture Map updated
+
+Out-of-scope findings:
+- <chỉ ghi nếu có>
+
+Không cần giải thích lại toàn bộ quá trình suy nghĩ.
+
+Không cần kể từng bước search.
+
+Không cần mô tả những file đã đọc nhưng không sửa, trừ khi cần thiết để giải thích vấn đề.
+
+==================================================
+XVI. LANGUAGE & STYLE OF DOCUMENTATION
+==================================================
+
+Documentation sử dụng kiểu kết hợp:
+
+- phần mô tả và rule chính: tiếng Việt;
+- technical terms có thể giữ tiếng Anh;
+- section title kỹ thuật có thể dùng tiếng Anh;
+- tên file giữ nguyên;
+- class/function/component/API/schema/identifier giữ nguyên;
+- không dịch identifier trong code.
+
+Ưu tiên:
+- rõ;
+- ngắn;
+- structured;
+- searchable;
+- AI-friendly.
+
+==================================================
+XVII. NHIỆM VỤ THỰC HIỆN NGAY BÂY GIỜ
+==================================================
+
+Bây giờ hãy thực hiện theo thứ tự:
+
+PHASE 1 — Reconnaissance
+- Xác định stack chính.
+- Xác định các module/feature group.
+- Bỏ qua generated/vendor/build artifacts.
+- Không chỉnh code trong phase này.
+- Không repository-wide brute-force search nếu có thể điều hướng bằng cấu trúc folder/import/entry point.
+
+PHASE 2 — Architecture Analysis
+- Map feature → sub-feature → file → important symbol.
+- Xác định dependency chính.
+- Xác định các flow phức tạp.
+- Đánh dấu vùng uncertain/legacy nếu có.
+
+PHASE 3 — Documentation Discovery
+- Kiểm tra documentation hiện tại.
+- Quyết định file nào nên tái sử dụng.
+- Chỉ tạo file mới khi không có file tương đương.
+
+PHASE 4 — Create/Update Project Architecture Map
+- Viết Architecture Map theo các rule phía trên.
+- Không dump toàn bộ directory tree.
+- Không liệt kê mọi file không có giá trị điều hướng.
+
+PHASE 5 — Create/Update Working Guidelines
+- Core Rules ở đầu.
+- Detailed Workflow phía sau.
+- Include các rule search/verification/scope/documentation phía trên.
+
+PHASE 6 — Validate
+- Kiểm tra lại một số feature quan trọng bằng code thật để xác nhận Architecture Map đúng.
+- Không cần reread toàn repository.
+- Kiểm tra cross-reference giữa Architecture Map và Working Guidelines.
+
+PHASE 7 — Report
+Trả cho tôi:
+
+1. Các file documentation đã tạo hoặc cập nhật.
+2. Tóm tắt architecture chính của project.
+3. Những vùng bất thường/legacy/uncertain nếu phát hiện.
+4. Những file/folder đã cố tình bỏ qua.
+5. Xác nhận rằng từ các task tiếp theo, agent có thể dùng Architecture Map để tránh repository-wide search.
+
+QUAN TRỌNG:
+Ở task hiện tại, mục tiêu chỉ là ANALYZE + DOCUMENT.
+Không refactor.
+Không cleanup.
+Không fix bug ngoài phạm vi.
+Không thay đổi business logic.
+Không thêm feature.
