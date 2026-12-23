@@ -43,3 +43,17 @@ def test_deploy_archive_excludes_admin_secrets(tmp_path):
         assert "backend/app.py" in zipped.namelist()
         assert "prototype/index.html" in zipped.namelist()
         assert not any(".env" in name or ".secrets" in name or ".venv" in name or "preview-" in name for name in zipped.namelist())
+
+
+def test_noel_update_requires_compatible_native(monkeypatch):
+    key=ec.generate_private_key(ec.SECP256R1())
+    monkeypatch.setattr(release_web,'signing_key',lambda:key)
+    data,envelope=release_web.signed_bundle(34,'https://lettertogether.alwaysdata.net',min_native=11)
+    signed=json.loads(envelope);payload=base64.b64decode(signed['payload'])
+    key.public_key().verify(base64.b64decode(signed['signature']),payload,ec.ECDSA(hashes.SHA256()))
+    assert json.loads(payload)['minNative']==11
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        html = archive.read('index.html').decode()
+        for name in ('noel-snow.svg', 'noel-lights.svg', 'noel-pines.svg'):
+            assert 'assets/' + name in html
+            assert archive.read('assets/' + name).decode('utf-8-sig').startswith('<svg')

@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 42" preserveAspectRatio="none">
+  <defs>
+    <radialGradient id="shine">
+      <stop stop-color="#ffdc8a" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#ffd077" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path d="M0 1Q160 45 320 1" stroke="#a9c6d0" fill="none" stroke-width=".85"/>
+  <g transform="translate(10.6667 3.8356) rotate(13.0667)">
+    <path d="M0 0v4" stroke="#a9c6d0"/>
+    <g transform="translate(0 6.5)">
+      <circle r="7" fill="url(#shine)" opacity="0.28"/>
+      <ellipse rx="2" ry="2.9" fill="#f6fcff" stroke="#f9f5d5" stroke-width=".6"/>
+    </g>
+  </g>
+  <g transform="translate(32 8.92) rotate(11.2)">
+    <path d="M0 0v6" stroke="#a9c6d0"/>
+    <g transform="translate(0 8.5)">
+      <circle r="7" fill="url(#shine)" opacity="0.8"/>
+      <ellipse rx="2" ry="2.9" fill="#ffdfa2" stroke="#f9f5d5" stroke-width=".6"/>
+    </g>
+  </g>
+  <g transform="translate(53.3333 13.2222) rotate(9.3333)">
+    <path d="M0 0v4" stroke="#a9c6d0"/>
+    <g transform="translate(0 6.5)">
+      <circle r="7" fill="url(#shine)" opacity="0.28"/>
+      <ellipse rx="2" ry="2.9" fill="#f6fcff" stroke="#f9f5d5" stroke-width=".6"/>
+    </g>
+  </g>
+  <g transform="translate(74.6667 16.7422) rotate(7.4667)">
+    <path d="M0 0v6" stroke="#a9c6d0"/>
+    <g transform="translate(0 8.5)">
+      <circle r="11" fill="url(#shine)"/>
+      <path d="M0-5 1.5-1.6 5-1.4 2.4 1 3 4.3 0 2.6-3 4.3-2.4 1-5-1.4-1.5-1.6Z" fill="#ffdf94" stroke="#fff2bf" stroke-width=".7"/>
+    </g>
+  </g>
+  <g transform="translate(96 19.48) rotate(5.6)">
+    <path d="M0 0v4" stroke="#a9c6d0"/>
+    <g transform="translate(0 6.5)">
+      <circle r="7" fill="url(#shine)" opacity="0.28"/>
+      <ellipse rx="2" ry="2.9" fill="#f6fcff" stroke="#f9f5d5" stroke-width=".6"/>
+    </g>
+  </g>
+  <g transform="translate(117.3333 21.4356) rotate(3.7333)">
+    <path d="M0 0v6" stroke="#a9c6d0"/>
+    <g transform="translate(0 8.5)">
+      <circle r="7" fill="url(#shine)" opacity="0.8"/>
+      <ellipse rx="2" ry="2.9" fill="#ffdfa2" stroke="#f9f5d5" stroke-width=".6"/>
+    </g>
+  </g>
+  <g transform="translate(138.6667 22.6089) rotate(1.8667)">
+    <path d="M0 0v4" stroke="#a9c6d0"/>
+    <g transform="translate(0 6.5)">
+      <circle r="7" fill="url(#shine)" opacity="0.28"/>
+      <ellipse rx="2" ry="2.9" fill="#f6fcff" stroke="#f9f5d5" stroke-width=".6"/>
+    </g>
+  </g>
+  <g transform="translate(160 23) rotate(0)">
+    <path d="M0 0v6" stroke="#a9c6d0"/>
+    <g transform="translate(0 8.5)">
+      <circle r="11" fill="url(#shine)"/>
+      <path d="M0-5 1.5-1.6 5-1.4 2.4 1 3 4.3 0 2.6-3 4.3-2.4 1-5-1.4-1.5-1.6Z" fill="#ffdf94" stroke="#fff2bf" stroke-width=".7"/>
+    </g>
+  </g>
+  <g transform="translate(181.3333 22.6089) rotate(-1.8667)">
+    <path d="M0 0v4" stroke="#a9c6d0"/>
+    <g transform="translate(0 6.5)">
+      <circle r="7" fill="url(#shine)" opacity="0.28"/>
+      <ellipse rx="2" ry="2.9" fill="#f6fcff" stroke="#f9f5d5" stroke-width=".6"/>
+    </g>
+  </g>
+  <g transform="translate(202.6667 21.4356) rotate(-3.7333)">
+    <path d="M0 0v6" stroke="#a9c6d0"/>
+    <g transform="translate(0 8.5)">
+      <circle r="7" fill="url(#shine)" opacity="0.8"/>
+      <ellipse rx="2" ry="2.9" fill="#ffdfa2" stroke="#f9f5d5" stroke-width=".6"/>
+    </g>
+  </g>
+  <g transform="translate(224 19.48) rotate(-5.6)">
+    <path d="M0 0v4" stroke="#a9c6d0"/>
+    <g transform="translate(0 6.5)">
+      <circle r="7" fill="url(#shine)" opacity="0.28"/>
+      <ellipse rx="2" ry="2.9" fill="#f6fcff" stroke="#f9f5d5" stroke-width=".6"/>
+    </g>
+  </g>
+  <g transform="translate(245.3333 16.7422) rotate(-7.4667)">
+    <path d="M0 0v6" stroke="#a9c6d0"/>
+    <g transform="translate(0 8.5)">
+      <circle r="11" fill="url(#shine)"/>
+      <path d="M0-5 1.5-1.6 5-1.4 2.4 1 3 4.3 0 2.6-3 4.3-2.4 1-5-1.4-1.5-1.6Z" fill="#ffdf94" stroke="#fff2bf" stroke-width=".7"/>
+    </g>
+  </g>
+  <g transform="translate(266.6667 13.2222) rotate(-9.3333)">
+    <path d="M0 0v4" stroke="#a9c6d0"/>
+    <g transform="translate(0 6.5)">
+      <circle r="7" fill="url(#shine)" opacity="0.28"/>
+      <ellipse rx="2" ry="2.9" fill="#f6fcff" stroke="#f9f5d5" stroke-width=".6"/>
+    </g>
+  </g>
+  <g transform="translate(288 8.92) rotate(-11.2)">
+    <path d="M0 0v6" stroke="#a9c6d0"/>
+    <g transform="translate(0 8.5)">
+      <circle r="7" fill="url(#shine)" opacity="0.8"/>
+      <ellipse rx="2" ry="2.9" fill="#ffdfa2" stroke="#f9f5d5" stroke-width=".6"/>
+    </g>
+  </g>
+  <g transform="translate(309.3333 3.8356) rotate(-13.0667)">
+    <path d="M0 0v4" stroke="#a9c6d0"/>
+    <g transform="translate(0 6.5)">
+      <circle r="7" fill="url(#shine)" opacity="0.28"/>
+      <ellipse rx="2" ry="2.9" fill="#f6fcff" stroke="#f9f5d5" stroke-width=".6"/>
+    </g>
+  </g>
+</svg>

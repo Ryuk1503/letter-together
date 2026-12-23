@@ -23,8 +23,8 @@ from backend.schedule import ScheduledDelivery
 
 ROOT = Path(__file__).resolve().parents[1]
 FONTS = {"Mali", "Nunito", "Patrick", "Dancing", "Itim", "Pangolin", "Sriracha"}
-PAPERS = {"#fffcf5", "#f4dfdc", "#e3e9dd", "#e0eaf0", "#eae1ec", "grid"}
-ENVELOPES = {"rose", "cream", "sage", "kraft", "stripe", "rough"}
+PAPERS = {"#fffcf5", "#f4dfdc", "#e3e9dd", "#e0eaf0", "#eae1ec", "grid", "noel"}
+ENVELOPES = {"rose", "cream", "sage", "kraft", "stripe", "rough", "noel"}
 WAXES = {"#965363", "#9e4940", "#c39351", "#6e8467", "#63818e", "#8b7595", "#dad0b9", "#4a4b47"}
 VIETNAM = timezone(timedelta(hours=7))
 

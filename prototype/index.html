@@ -211,6 +211,45 @@
     .statistics-mini{position:relative;width:min(38px,calc(100% - 8px));aspect-ratio:1.45;border:1px solid var(--env-edge,#b18c89);border-radius:2px;background:var(--env-color);overflow:hidden;flex-shrink:0}.statistics-mini:after{content:'';position:absolute;inset:2px;border:1px solid color-mix(in srgb,var(--env-edge) 45%,transparent);border-radius:1px;pointer-events:none}.statistics-postage{position:absolute;top:3px;right:3px;width:7px;height:8px;border:1px dashed var(--env-edge);display:grid;place-items:center;color:var(--env-edge);z-index:1;background:#ffffff40}.statistics-postage .icon{width:5px;height:5px}
     .statistics-mini{background-color:var(--env-color)}.statistics-mini.env-stripe:before{width:3px;background-size:100% 6px;background-image:repeating-linear-gradient(0deg,#7799ac 0 3px,#f9f6ee 3px 6px)}.statistics-mini.env-sparrow:before{width:13px;height:12px;right:1px;bottom:0}.statistics-count{display:block;min-height:11px;font-size:9px;line-height:11px;color:var(--muted);font-weight:800;flex-shrink:0}
     @media(max-height:650px){.statistics-calendar h2{margin-bottom:6px}.statistics-month{margin:0}}
+    /* Đêm tuyết: keep the lights above the address and the trees below the date. */
+    .env-noel:is(.env-art,.mail-front){
+      --accent:#f9faf5;--muted:#d4e6ef;--address-top:clamp(38px,12vw,49px);
+      color:var(--accent);padding-top:var(--address-top);padding-bottom:clamp(32px,10vw,43px);gap:3px;
+      background-image:url('assets/noel-snow.svg'),linear-gradient(150deg,#1a304f,#284666 66%,#416080);
+      background-size:100% 100%;background-repeat:no-repeat;border-color:#f3ffff47
+    }
+    .env-noel:is(.env-art,.mail-front):before{
+      content:'';position:absolute;inset:6px 10px auto;height:clamp(26px,8vw,35px);pointer-events:none;
+      background:url('assets/noel-lights.svg') center/100% 100% no-repeat
+    }
+    .env-noel:is(.env-art,.mail-front):after{content:none}
+    .env-noel .mail-to{margin:3px 0 4px;padding-left:6px}
+    .env-noel .mail-top .mail-stamp,.env-noel .env-postage{
+      border:1px dashed #fff0cfba;background:#943f48;color:#fff3dc;box-shadow:0 0 0 2px #943f48;
+      min-height:0;height:39px;width:33px;min-width:33px;transform:rotate(5deg);border-radius:1px
+    }
+    .env-noel .mail-stamp.favorite-toggle:before{content:'';position:absolute;inset:-5px -8px}
+    .env-noel .env-postage{top:var(--address-top);right:18px}
+    .env-noel :is(.mail-bottom,.env-date){font-weight:600}
+    .env-noel .unread-mark:before{background:#ffd388}
+    .env-noel .mail-subject{font-size:13px}
+    .env-noel .env-date,.env-noel .subject-editor::placeholder{color:var(--muted)}
+    .env-noel .subject-editor{color:inherit;caret-color:currentColor}
+    .env-noel .send-seal-target{border-color:#fff5e6aa}
+    .env-noel .env-sender{max-width:78%}
+    .env-noel .mail-top>div{min-width:0}
+    .env-noel :is(.env-sender,.sender-name,.sender-handle,.mail-subject,.mail-to,.env-to>span:first-child,.envelope-choice .env-to){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .compose-envelope-step[data-step=title] .env-noel .env-to{line-height:1.25}
+    .compose-envelope-step[data-step=title] .env-noel .subject-editor{position:static;min-height:32px;margin-top:0}
+    .paper-noel,.env-noel{color-scheme:only light}
+    .paper-noel:is(.writing-paper,.composer-sheet){
+      background-image:url('assets/noel-pines.svg'),linear-gradient(#faf9f1 58%,#e7f0eb);
+      background-position:center bottom;background-size:100% 44px,100% 100%;background-repeat:no-repeat;
+    }
+    .writing-paper.paper-noel{border-color:#c6d7ce;outline-color:#8ca59b;--muted:#526b60}
+    .writing-paper.paper-noel:before{background:#923d40;opacity:.82;transform:rotate(-3deg)}
+    .paper-noel .page-controls{color:#466155}
+    .composer-sheet.paper-noel{padding-bottom:max(36px,env(safe-area-inset-bottom));background-size:100% 36px,100% 100%}
   </style>
 </head>
 <body>
@@ -272,7 +311,7 @@
   <section id="write-screen" class="composer-screen" aria-label="viết thư" hidden>
     <div id="composer-underlay" class="composer-underlay" aria-hidden="true" inert></div>
     <div class="composer-sheet" id="composer-sheet">
-      <div class="composer-header" role="group" aria-label="Trình bày thư"><button id="close-composer" aria-label="Đóng thư và giữ bản nháp">×</button><select id="compose-font" aria-label="Font chữ"><option value="Mali">Mali</option><option value="Nunito">Nunito</option><option value="Patrick">Patrick</option><option value="Dancing">Dancing Script</option><option value="Itim">Itim</option><option value="Pangolin">Pangolin</option><option value="Sriracha">Sriracha</option></select><select id="compose-size" aria-label="Cỡ chữ"><option>18</option><option>20</option><option selected>23</option><option>26</option><option>30</option></select><select id="compose-paper" aria-label="Màu giấy"><option value="#fffcf5">kem</option><option value="#f4dfdc">hồng</option><option value="#e3e9dd">lá</option><option value="#e0eaf0">xanh</option><option value="#eae1ec">tím</option><option value="grid">kẻ ô</option></select><button id="next-compose-step" aria-label="Tiếp tục chọn phong bì">✓</button></div>
+      <div class="composer-header" role="group" aria-label="Trình bày thư"><button id="close-composer" aria-label="Đóng thư và giữ bản nháp">×</button><select id="compose-font" aria-label="Font chữ"><option value="Mali">Mali</option><option value="Nunito">Nunito</option><option value="Patrick">Patrick</option><option value="Dancing">Dancing Script</option><option value="Itim">Itim</option><option value="Pangolin">Pangolin</option><option value="Sriracha">Sriracha</option></select><select id="compose-size" aria-label="Cỡ chữ"><option>18</option><option>20</option><option selected>23</option><option>26</option><option>30</option></select><select id="compose-paper" aria-label="Màu giấy"><option value="#fffcf5">kem</option><option value="#f4dfdc">hồng</option><option value="#e3e9dd">lá</option><option value="#e0eaf0">xanh</option><option value="#eae1ec">tím</option><option value="grid">kẻ ô</option><option value="noel">Noel</option></select><button id="next-compose-step" aria-label="Tiếp tục chọn phong bì">✓</button></div>
       <div class="compose-greeting" id="compose-greeting"><span>Gửi</span><div class="compose-recipient-editor" id="compose-recipient-editor"><input id="compose-recipient-id" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="recipient-options" placeholder="id người nhận" maxlength="24" aria-label="ID người nhận" autocomplete="off"><div id="recipient-options" class="recipient-options" role="listbox" aria-label="Gợi ý người nhận" hidden></div></div><button class="compose-recipient-name" id="compose-recipient-name" aria-label="Đổi người nhận" hidden></button></div>
       <label class="sr-only" for="compose-body">Nội dung trang thư</label><textarea class="compose-body" id="compose-body" placeholder="" aria-label="Nội dung trang thư" spellcheck="false"></textarea>
       <div class="compose-footer" id="compose-page-gesture" aria-label="Vuốt trái hoặc phải để đổi trang"><span id="compose-page-number" role="status">1 / 1</span><button id="compose-clear" class="letter-clear-button" type="button" aria-label="Xóa toàn bộ nội dung thư" title="Xóa toàn bộ nội dung thư"><svg class="icon" aria-hidden="true"><use href="#eraser"/></svg></button></div>
@@ -498,6 +537,7 @@
       sage:'M5 19C2 8 11 3 20 4c1 9-4 16-13 15M4 21 16 8M9 16v-5M12 13h5',
       kraft:'M3 12h18M12 11v10M12 11C6 11 4 8 6 6c3-2 6 5 6 5ZM12 11c6 0 8-3 6-5-3-2-6 5-6 5ZM12 12l-4 6m4-6 4 6',
       stripe:'M3 11 21 3 15 21 11 13 3 11ZM11 13 21 3',
+      noel:'M12 2 6 10h3l-5 6h3l-4 4h18l-4-4h3l-5-6h3L12 2ZM12 20v2',
       rough:'M12 3 5 15l4 6h6l4-6L12 3ZM12 3v10M9 17h6M9 20h6'
     };
     const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('class','icon envelope-symbol');svg.setAttribute('aria-hidden','true');svg.dataset.envelopeSymbol=concept;
@@ -990,7 +1030,8 @@
     {id:'sage',name:'xanh lá',color:'#dce4d5',edge:'#879c80',pattern:''},
     {id:'kraft',name:'giấy kraft',color:'#cbb18a',edge:'#8c6c42',pattern:'env-kraft'},
     {id:'stripe',name:'sọc xanh',color:'#eef0e9',edge:'#7e9aa7',pattern:'env-stripe'},
-    {id:'rough',name:'trắng sần',color:'#f7f6f1',edge:'#99968e',pattern:'env-rough'}
+    {id:'rough',name:'trắng sần',color:'#f7f6f1',edge:'#99968e',pattern:'env-rough'},
+    {id:'noel',name:'Đêm tuyết',color:'#243e5d',edge:'#bed2d5',pattern:'env-noel'}
   ];
   const waxPalette=[{color:'#965363',name:'hồng rượu'},{color:'#9e4940',name:'đỏ đất'},{color:'#c39351',name:'mật ong'},{color:'#6e8467',name:'lá xám'},{color:'#63818e',name:'xanh khói'},{color:'#8b7595',name:'tím khói'},{color:'#dad0b9',name:'ngà'},{color:'#4a4b47',name:'than'}];
   let selectedEnvelopeId='rose',selectedWaxColor='#965363',composeSubject='',envelopeIndex=0;
@@ -1055,8 +1096,14 @@
       syncPaperGrid($('composer-sheet'),$('compose-body'));syncPaperGrid($('read-paper'),$('read-body'));
     });
   }
+  function writingPaperColor(paper) {
+    if(paper==='grid')return '#ffffff';
+    if(paper==='noel')return '#faf9f1';
+    return paper||'#fffcf5';
+  }
   function applyWritingPaper(node,paper) {
-    const color=paper==='grid'?'#ffffff':paper;
+    const color=writingPaperColor(paper);
+    node.classList.toggle('paper-noel',paper==='noel');
     node.classList.toggle('paper-grid',paper==='grid');
     node.style.setProperty('--compose-paper',color);node.style.backgroundColor=color;
   }
@@ -1088,7 +1135,7 @@
         const style=d.style||{font:d.font,paper:d.paper};
         if(['Mali','Nunito','Patrick','Dancing','Itim','Pangolin','Sriracha'].includes(style.font))composeStyle.font=style.font;
         if([18,20,23,26,30].includes(style.size))composeStyle.size=style.size;
-        if(['#fffcf5','#f4dfdc','#e3e9dd','#e0eaf0','#eae1ec','grid'].includes(style.paper))composeStyle.paper=style.paper;
+        if(Array.from($('compose-paper').options).some(option=>option.value===style.paper))composeStyle.paper=style.paper;
         if(d.packaging){if(d.packaging.envelope==='wave')d.packaging.envelope='sage';if(envelopeTemplates.some(t=>t.id===d.packaging.envelope))selectedEnvelopeId=d.packaging.envelope;if(waxPalette.some(w=>w.color===d.packaging.wax))selectedWaxColor=d.packaging.wax;if(typeof d.packaging.subject==='string')composeSubject=d.packaging.subject.slice(0,100);}
         if(d.recipient && typeof d.recipient.id==='string') composeRecipient={id:d.recipient.id,name:''};
       }
@@ -1136,7 +1183,7 @@
     selectRecipient(person);return true;
   }
   function applyEnvelopeArt(node,template) {
-    node.classList.remove('env-kraft','env-stripe','env-sparrow','env-rough');if(template.pattern)node.classList.add(template.pattern);
+    node.classList.remove('env-kraft','env-stripe','env-sparrow','env-rough','env-noel');if(template.pattern)node.classList.add(template.pattern);
     node.style.setProperty('--env-color',template.color);node.style.setProperty('--env-edge',template.edge);
     node.querySelector('.env-postage')?.replaceChildren(createEnvelopeSymbol(template.id));
   }
@@ -1272,7 +1319,7 @@
     $('letter-subject').blur();saveDraft();setComposeStep('seal');
   }
   function deliveredLetter(record) {
-    return {id:record.id,name:record.fromName,handle:'@'+record.fromId,date:record.date,subject:record.subject,color:record.style?.paper==='grid'?'#ffffff':record.style?.paper||'#fffcf5',body:record.body,read:false,envelopeId:record.envelopeId,waxColor:record.waxColor,paperStyle:record.style,scheduledAt:record.scheduledAt||null};
+    return {id:record.id,name:record.fromName,handle:'@'+record.fromId,date:record.date,subject:record.subject,color:writingPaperColor(record.style?.paper),body:record.body,read:false,envelopeId:record.envelopeId,waxColor:record.waxColor,paperStyle:record.style,scheduledAt:record.scheduledAt||null};
   }
   function sentLetter(record) {
     if(!record)return null;

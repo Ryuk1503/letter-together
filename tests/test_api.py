@@ -77,6 +77,21 @@ def test_delivery_ownership_and_format(client):
     assert client.delete(f"/api/letters/{identifier}?folder=sent", headers=c).status_code == 404
 
 
+def test_noel_paper_and_envelope_round_trip(client):
+    sender, _ = device(client, "An")
+    recipient, person = device(client, "Minh")
+    payload = letter(person["username"])
+    payload["style"]["paper"] = "noel"
+    payload["envelopeId"] = "noel"
+    sent = client.post("/api/letters", headers=sender, json=payload)
+    assert sent.status_code == 200
+    for headers, folder in [(sender, "sent"), (recipient, "received")]:
+        saved = mailbox(client, headers, folder)[0]
+        assert saved["id"] == sent.json()["id"]
+        assert saved["style"] == payload["style"]
+        assert saved["envelopeId"] == "noel"
+
+
 def test_send_retry_not_duplicate_even_concurrent(client):
     headers, person = device(client, "An", admin=True)
     payload = letter(person["username"])
