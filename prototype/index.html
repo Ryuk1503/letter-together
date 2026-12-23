@@ -211,36 +211,31 @@
     .statistics-mini{position:relative;width:min(38px,calc(100% - 8px));aspect-ratio:1.45;border:1px solid var(--env-edge,#b18c89);border-radius:2px;background:var(--env-color);overflow:hidden;flex-shrink:0}.statistics-mini:after{content:'';position:absolute;inset:2px;border:1px solid color-mix(in srgb,var(--env-edge) 45%,transparent);border-radius:1px;pointer-events:none}.statistics-postage{position:absolute;top:3px;right:3px;width:7px;height:8px;border:1px dashed var(--env-edge);display:grid;place-items:center;color:var(--env-edge);z-index:1;background:#ffffff40}.statistics-postage .icon{width:5px;height:5px}
     .statistics-mini{background-color:var(--env-color)}.statistics-mini.env-stripe:before{width:3px;background-size:100% 6px;background-image:repeating-linear-gradient(0deg,#7799ac 0 3px,#f9f6ee 3px 6px)}.statistics-mini.env-sparrow:before{width:13px;height:12px;right:1px;bottom:0}.statistics-count{display:block;min-height:11px;font-size:9px;line-height:11px;color:var(--muted);font-weight:800;flex-shrink:0}
     @media(max-height:650px){.statistics-calendar h2{margin-bottom:6px}.statistics-month{margin:0}}
-    /* Đêm tuyết: keep the lights above the address and the trees below the date. */
+    /* Đêm tuyết dùng chung khung, tem và bố cục của các phong bì khác. */
     .env-noel:is(.env-art,.mail-front){
-      --accent:#f9faf5;--muted:#d4e6ef;--address-top:clamp(38px,12vw,49px);
-      color:var(--accent);padding-top:var(--address-top);padding-bottom:clamp(32px,10vw,43px);gap:3px;
-      background-image:url('assets/noel-snow.svg'),linear-gradient(150deg,#1a304f,#284666 66%,#416080);
-      background-size:100% 100%;background-repeat:no-repeat;border-color:#f3ffff47
+      --accent:#f9faf5;--muted:#d4e6ef;color:var(--accent);border-color:#f3ffff47;isolation:isolate;
+      background-image:linear-gradient(150deg,#1a304f,#284666 66%,#416080)
     }
     .env-noel:is(.env-art,.mail-front):before{
-      content:'';position:absolute;inset:6px 10px auto;height:clamp(26px,8vw,35px);pointer-events:none;
-      background:url('assets/noel-lights.svg') center/100% 100% no-repeat
+      content:'';position:absolute;inset:10px;pointer-events:none;z-index:-1;border-radius:2px;
+      background:url('assets/noel-lights.svg') center top/56% 17px no-repeat,
+        linear-gradient(to top,transparent 7px,#243e5db3 14px,transparent 58px),
+        url('assets/noel-snow.svg') center bottom -5px/100% min(100%,200px) no-repeat
     }
-    .env-noel:is(.env-art,.mail-front):after{content:none}
-    .env-noel .mail-to{margin:3px 0 4px;padding-left:6px}
-    .env-noel .mail-top .mail-stamp,.env-noel .env-postage{
-      border:1px dashed #fff0cfba;background:#943f48;color:#fff3dc;box-shadow:0 0 0 2px #943f48;
-      min-height:0;height:39px;width:33px;min-width:33px;transform:rotate(5deg);border-radius:1px
-    }
-    .env-noel .mail-stamp.favorite-toggle:before{content:'';position:absolute;inset:-5px -8px}
-    .env-noel .env-postage{top:var(--address-top);right:18px}
-    .env-noel :is(.mail-bottom,.env-date){font-weight:600}
+    .env-noel.env-art:before{inset:11px}
+    .env-noel:is(.env-art,.mail-front):after{border-color:#bed2d566}
+    .env-noel :is(.mail-stamp,.env-postage){border-color:var(--env-edge);background:#4e6680;color:var(--accent)}
     .env-noel .unread-mark:before{background:#ffd388}
-    .env-noel .mail-subject{font-size:13px}
     .env-noel .env-date,.env-noel .subject-editor::placeholder{color:var(--muted)}
     .env-noel .subject-editor{color:inherit;caret-color:currentColor}
     .env-noel .send-seal-target{border-color:#fff5e6aa}
     .env-noel .env-sender{max-width:78%}
     .env-noel .mail-top>div{min-width:0}
     .env-noel :is(.env-sender,.sender-name,.sender-handle,.mail-subject,.mail-to,.env-to>span:first-child,.envelope-choice .env-to){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    .compose-envelope-step[data-step=title] .env-noel .env-to{line-height:1.25}
-    .compose-envelope-step[data-step=title] .env-noel .subject-editor{position:static;min-height:32px;margin-top:0}
+    @media(max-width:374px){
+      .compose-envelope-step[data-step=title] .env-noel .env-to{line-height:1.25}
+      .compose-envelope-step[data-step=title] .env-noel .subject-editor{position:static;min-height:32px;margin-top:0}
+    }
     .paper-noel,.env-noel{color-scheme:only light}
     .paper-noel:is(.writing-paper,.composer-sheet){
       background-image:url('assets/noel-pines.svg'),linear-gradient(#faf9f1 58%,#e7f0eb);
