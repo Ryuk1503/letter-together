@@ -40,7 +40,7 @@ def main():
     command=["cmd","/c","gradlew.bat","assembleRelease","--no-daemon","--console=plain"] if os.name=="nt" else ["./gradlew","assembleRelease","--no-daemon","--console=plain"]
     subprocess.run(command,cwd=ROOT/"android",env=env,check=True)
     source=ROOT/"android/app/build/outputs/apk/release/app-release.apk"
-    destination=ROOT/"dist/letter-together-0.1.0.apk";destination.parent.mkdir(exist_ok=True);shutil.copy2(source,destination)
+    destination=ROOT/"dist/letter-together-0.1.10.apk";destination.parent.mkdir(exist_ok=True);shutil.copy2(source,destination)
     destination.with_suffix(".apk.sha256").write_text(hashlib.sha256(destination.read_bytes()).hexdigest()+"  "+destination.name+"\n",encoding="ascii")
     print("Signed APK ready: "+str(destination))
 

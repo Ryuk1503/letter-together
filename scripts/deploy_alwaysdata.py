@@ -11,6 +11,7 @@ import shlex
 import subprocess
 import sys
 import time
+import uuid
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 import zipfile
@@ -41,6 +42,7 @@ def bundle(destination):
 class Deployment:
     def __init__(self, settings):
         self.settings = settings
+        self.self_send_admin_ids = ",".join(str(uuid.UUID(value.strip())) for value in settings.get("ALWAYSDATA_SELF_SEND_ADMIN_IDS", "").split(",") if value.strip())
         account = settings.get("ALWAYSDATA_ACCOUNT", "")
         if not re.fullmatch(r"[a-z0-9_-]+", account):
             raise ValueError("Invalid account")
@@ -134,6 +136,8 @@ print(json.dumps({{'previous':previous,'release':str(release)}}))
         state = self.install(archive, release)
         command = f"{self.root}/current/venv/bin/python -m uvicorn backend.app:app --host $IP --port $PORT --proxy-headers"
         payload = {"type": "user_program", "command": command, "working_directory": "apps/letter-together/current", "environment": f"LETTER_DB={self.home}/letter-together-data/letters.sqlite3 LETTER_WEB={self.root}/current/prototype LETTER_PUBLIC_URL={self.base} LETTER_RELEASE={release}", "ssl_force": True, "cache_enabled": False}
+        if self.self_send_admin_ids:
+            payload["environment"] += " LETTER_SELF_SEND_ADMIN_IDS=" + self.self_send_admin_ids
         try:
             self.api("PATCH", body=payload)
             self.api("POST", "restart/")

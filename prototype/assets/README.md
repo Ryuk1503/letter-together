@@ -9,3 +9,7 @@ Use case: illustration-story. Asset type: one small raster illustration for the 
 ## Prompt chỉnh thành ảnh cuối
 
 Edit this sparrow into a MUCH SIMPLER tiny stationery illustration. Preserve the bird species, the left-facing side profile, full body with feet and tail, and warm brown/cream palette. Replace the many detailed feathers, realistic shading, fine hatching and photographic eye with about 6 flat muted color areas and just a few soft pencil contours. Tiny simple black dot eye, one plain wing shape, minimal feather detail, gentle flat storybook clipart at 70px. Remove ALL the blurry tan/brown glow, background haze and every shadow outside the actual bird silhouette. The alpha must be fully transparent outside the silhouette, with clean antialiased edges, no ground shadow, no colored glow. No branch, no leaves, no scenery, no text, no mockup. Center one single simple sparrow with modest transparent margins.
+
+## Texture trắng sần
+
+`rough-white-paper.png`: ảnh texture cotton trắng sần do built-in `image_gen` tạo ngày 02/11/2026, tham chiếu concept người dùng đã chọn. Không chứa chữ/viền/tem; CSS lặp ảnh phủ toàn bộ mặt trước, mặt sau và nắp mẫu `rough`, kể cả ngoài viền chữ nhật. Bản gốc giữ trong generated_images; bản dùng offline nằm tại đây. Ký hiệu ghim của mẫu là ngòi bút nét mảnh, đậm khi ghim.

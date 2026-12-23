@@ -4,7 +4,7 @@ App viết thư Android, giữ giao diện giấy thư và animation của proto
 
 - App/web online: https://lettertogether.alwaysdata.net
 - Health check: https://lettertogether.alwaysdata.net/api/health
-- [Tải APK đã ký](https://lettertogether.alwaysdata.net/updates/letter-together-0.1.0.apk) — Android 8.0 trở lên. Bản local: `dist/letter-together-0.1.0.apk`.
+- [Tải APK đã ký](https://lettertogether.alwaysdata.net/updates/letter-together-0.1.0.apk) — Android 8.0 trở lên. Link cũ được giữ theo yêu cầu, hiện tải APK **0.1.7** (toàn màn hình, thông báo Firebase và hẹn giờ gửi thư). Link đúng phiên bản: https://lettertogether.alwaysdata.net/updates/letter-together-0.1.7.apk. Bản local: `dist/letter-together-0.1.7.apk`.
 - Mã Android: `android/`; API FastAPI + SQLite: `backend/`; giao diện: `prototype/`.
 - Sơ đồ source: [PROJECT_ARCHITECTURE.md](PROJECT_ARCHITECTURE.md).
 - Vận hành hosting: [docs/ALWAYSDATA.md](docs/ALWAYSDATA.md).
@@ -31,7 +31,7 @@ Phiên bản web phải tăng so với bản đã publish; kiểm tra manifest h
 
 ## Đã có
 
-- Tên hiển thị, ID duy nhất, ảnh đại diện, tìm người nhận, gửi/nhận thư qua server, tự gửi cho mình.
+- Tên hiển thị, ID duy nhất, ảnh đại diện, tìm người nhận, gửi/nhận thư qua server. Tự gửi chỉ dành cho tài khoản admin được cấu hình; tài khoản thường chỉ gửi cho người khác.
 - Hộp thư cố định, phong bì/danh sách, ghim, trạng thái đọc và xóa riêng bản gửi/nhận, lưu trên server.
 - Editor phân trang với 7 font tiếng Việt offline, giấy/phong bì/sáp; lưu nháp trên thiết bị.
 - Thống kê dạng lịch và số liệu tháng/toàn bộ dữ liệu còn lưu; sáng/tối.
@@ -40,6 +40,6 @@ Phiên bản web phải tăng so với bản đã publish; kiểm tra manifest h
 
 ## Giới hạn hiện tại
 
-Mã native/quyền Android mới vẫn cần APK mới cùng chữ ký; OTA chỉ cập nhật web bundle. Chưa có nhạc đính kèm, push notification hoặc mã khôi phục tài khoản khi mất dữ liệu thiết bị. Thư mới được đồng bộ khi mở app và khoảng 30 giây một lần khi app đang hoạt động. Chưa có mã hóa đầu cuối; mã thiết bị là quyền truy cập hộp thư, không phải đăng nhập bằng tên.
+Mã native/quyền Android mới vẫn cần APK mới cùng chữ ký; OTA chỉ cập nhật web bundle. Thông báo Firebase đã bật cho APK0.1.2 sau khi người dùng cho phép quyền; xem docs/FIREBASE.md. Đồng hồ ở chân giấy chọn gửi ngay (mặc định) hoặc hẹn giờ; server giao thư khi tới thời điểm đã chọn. Chức năng nhạc đã gỡ. Chưa có mã khôi phục tài khoản khi mất dữ liệu thiết bị. Thư mới được đồng bộ khi mở app và khoảng 30 giây một lần khi app đang hoạt động. Chưa có mã hóa đầu cuối; mã thiết bị là quyền truy cập hộp thư, không phải đăng nhập bằng tên.
 
 APK release không bật WebView debugging; bản debug dùng riêng cho kiểm thử. Font kèm giấy phép OFL; ảnh chim sẻ có nguồn/prompt trong `prototype/assets/README.md`.

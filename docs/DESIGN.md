@@ -1,5 +1,17 @@
 # Letter Together — Design direction
 
+Nhạc YouTube từ0.1.3: nút ♪ ở chân giấy bên trái số trang, không chen thanh font. Bấm mở bảng tìm cao75% màn, chừa1/4 phía trên; tay nắm kéo xuống/×/Back đóng. Tìm tên bài/nghệ sĩ hoặc link YouTube; chọn kết quả mở dialog giữa màn như đổi tên, có player200px và hai tay kéo chọn1–60giây, nghe thử/chọn/bỏ. Lưu đoạn với nháp và thư; reader có ♪ để nghe thủ công, đóng thì dừng. Chỉ YouTube, Spotify để sau theo user.
+
+Sau khi đóng sáp và API xác nhận: phong bì quay từ mặt sau ra mặt trước trong600ms, hiện “thư đã được chuyển đến cho X.” và ID người nhận ở dòng nhỏ để phân biệt tài khoản trùng tên. Giữ thông báo1giây rồi fade màn gửi sang hộp thư đến trong1giây. Không còn nút về hộp thư. Lỗi API giữ nháp và cho thử lại, không chạy xác nhận; demo chỉ báo lưu thử cục bộ. Reduced motion bỏ xoay/fade nhưng vẫn giữ thông báo1giây. Danh bạ online không liệt kê mọi tài khoản khi ô ID trống; phải gõ tên/ID để tìm, trừ admin có thể thấy chính mình.
+
+Kéo xuống làm mới: khi vùng cuộn đang ở đầu, kéo nội dung theo tay có lực cản, tối đa96px; thả sau ngưỡng60px thì giữ nội dung thấp56px, vòng tròn mực hồng xoay trong lúc lấy dữ liệu. Kéo ngắn/hủy trả nội dung về, không request. Không chặn cuộn từ vị trí giữa danh sách, vuốt ngang phong bì/trang, input/editor hoặc thao tác đổi lịch; thống kê chỉ kéo làm mới từ vùng heading/tháng. Trên Android đồng bộ hồ sơ/hộp thư và gửi native check-update để nhận dialog bản mới; trên web tải lại trang sau đồng bộ. Lỗi có thông báo và dừng spinner, giữ phiên/nháp. Không thông báo đã cập nhật code khi chưa áp dụng gói native xác minh.
+
+Tinh chỉnh dropdown/phong bì: ô font/cỡ/giấy chỉ hiển thị chữ, bỏ dấu V; danh sách dùng nền màu cho mục chọn, không dấu ✓. Dòng “Gửi X” trên gallery/phong bì soạn/hộp thư/mở thư dùng font đã lưu trong thư; tiêu đề và metadata giữ font UI. Thuộc tính `--envelope-font` mặc định Mali cho thư cũ không có định dạng.
+
+Đóng màn viết thư/thống kê: giấy trượt thẳng xuống 110% chiều cao trong 720ms, một đoạn liên tục với easing cubic-bezier(.4,0,.6,1), không phóng/co hay dừng giữa đường. Màn nguồn đứng yên phía dưới; lưu nháp trước khi đóng, khóa thao tác lặp trong lúc chạy. × và Back Android dùng cùng hiệu ứng; reduced motion chuyển trực tiếp. Từ số liệu, ‹ vẫn quay về lịch trước khi đóng. Hồ sơ không còn nút cập nhật; native tự kiểm tra và hiện cửa sổ khi có gói mới.
+
+Trạng thái cập nhật 23/10/2026: các phần lịch sử bên dưới về prototype và tự gửi không mô tả đầy đủ bản online. Thanh font/cỡ chữ/màu giấy hiện dùng dropdown HTML trong app, nền giấy kem, mục đang chọn tô hồng, mở ngay dưới box thay vì hộp thoại select mặc định Android. Một menu mở mỗi lần, cuộn khi thiếu chiều cao; chạm ngoài/Escape/Back/đổi màn đóng menu. Hỗ trợ ArrowUp/Down/Home/End/Enter/Space và Tab; select cũ được ẩn nhưng giữ làm nguồn giá trị cho draft/phân trang. Trang số liệu bỏ đường phân cách giữa hai người gửi/nhận nhiều nhất, giữ đường phân nhóm tháng/toàn bộ. Tài khoản thường không chọn/gửi cho chính mình; chỉ admin được API cấp quyền, không suy ra từ tên hiển thị.
+
 Ngày nghiên cứu: 22/10/2026. Trạng thái: định hướng đề xuất và prototype, chưa phải thiết kế Android đã nghiệm thu.
 
 ## Mục tiêu
@@ -165,3 +177,5 @@ Xóa lưu riêng theo mục: xóa sent không xóa received của thư tự gử
 Ký hiệu chim sẻ hiện là hình chim side profile đơn giản với mỏ, mắt, cánh và chân, thay lông chim trước đó; nét ghim 1.35/2.5 vẫn như cũ. Ảnh trang trí PNG không đổi.
 
 Kiểm chứng: mouse hold/drag/release và touch thật bằng Chromium; hover trash/hit circle, thả ngoài/hủy không xóa hoặc mở thư; cuộn list/vuốt carousel trước ngưỡng hold giữ hoạt động. Xóa fixture/sent/self-received độc lập và bền qua reload, xóa lá cuối về trạng thái trống. Keyboard và storage lỗi/giữ dữ liệu, resize/Escape hủy, fixed navigation. Bố cục 320×568/390×844/430×932 và desktop 800×900; bird SVG có outline và mắt, leaf SVG riêng. Ảnh: `preview-mail-delete.png`, `preview-mail-delete-hover.png`.
+
+24/10: cảnh gửi mới dùng hòm thư AI vẽ tay hồng đất/kem trên nền trong suốt; giữ phong bì đang chọn làm vật bay. Thu nhỏ, bay2vòng rồi trượt vào khe hòm, thay fade cũ. Xem SEND_ANIMATION.md để lấy prompt/asset/timing.

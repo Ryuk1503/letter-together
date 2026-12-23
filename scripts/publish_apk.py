@@ -10,7 +10,7 @@ from deploy_alwaysdata import Deployment
 
 def main():
     deployment=Deployment(load_settings(ROOT/".env.alwaysdata"))
-    apk=ROOT/"dist/letter-together-0.1.0.apk"
+    apk=ROOT/"dist/letter-together-0.1.10.apk"
     expected=hashlib.sha256(apk.read_bytes()).hexdigest()
     url=deployment.base+"/updates/"+apk.name
     try:

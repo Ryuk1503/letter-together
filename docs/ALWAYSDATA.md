@@ -62,6 +62,8 @@ Chọn web version lớn hơn manifest hiện tại. Script deploy tạo ZIP t�
 
 Các release/backup hiện được giữ lại, chưa có retention xóa tự động. Theo dõi dung lượng gói Free trước nhiều lần deploy. Không xóa database khi refresh backend. Chưa có push, nhạc hoặc cơ chế khôi phục mã thiết bị.
 
+Quyền tự gửi thư chỉ áp dụng cho UUID nội bộ trong `ALWAYSDATA_SELF_SEND_ADMIN_IDS`. Để trống để tắt.
+
 ## Nguồn chính thức
 
 - API authentication: https://help.alwaysdata.com/en/docs/development/api/usage/
@@ -70,3 +72,13 @@ Các release/backup hiện được giữ lại, chưa có retention xóa tự �
 - SSH key UI: https://help.alwaysdata.com/en/docs/web-hosting/remote-access/ssh/use-keys/
 - SSH/address: https://help.alwaysdata.com/en/docs/technical-specifications/login-details/
 - ASGI: https://help.alwaysdata.com/en/docs/web-hosting/languages/python/configuration/
+
+Dọn dung lượng24/10: ba build cũ081226/082146/083407 đã sao lưu đầy đủ về .secrets/hosting-release-backups/early-builds-20261024.tar.gz, kiểm tra6123entry/SHA256 trước xóa bản remote. Hai build chưa hoàn chỉnh081150/173743 cũng đã dọn. Các release gần đây, current, database, backups và updates giữ nguyên. Lần deploy173743 thất bại khi pip báo disk quota, chưa switch current; OTA14 đã publish thành công riêng.
+
+Chuẩn bị phát hành hẹn giờ24/10: đã lưu hai build135722/135930 đầy đủ về .secrets/hosting-release-backups/retired-builds-20261024.tar.gz (9834entry, SHA256 cba96eb516b578d7004d6b24938a22407e5d5b5884f178512f7176942813eb6e) rồi dọn bản remote để đủ quota. Giữ current và các release gần nhất, database/backups/updates. Migration5 thêm scheduled_at và index, xóa metadata nhạc khỏi cột legacy nhưng giữ cột nullable để rollback tương thích. ScheduledDelivery chạy cùng lifespan2giây/lượt, không phụ thuộc Firebase.
+
+Hẹn giờ đã phát hành: backend20261023T175949Z-1bc0a507fa6e, health đúng release; backupSQLite do deployscript tạo trước switch. OTA15(minNative5), APK0.1.5 cùng khóa, alias0.1.0–0.1.4 đã thay có backup contents theo hash/manifest. Chỉ xác nhận artifact và health; chưa kiểm thử giao thư hẹn giờ theo quy tắc người dùng tự test.
+
+Lượt cảnh gửiAI24/10: staging182207 thiếu quota khi pip install, chưa switch. Dọn venv sinh tự động của các build110453/111528/115158/121628/123821/125103/133459 (giữ nguyên source/assets), dọn staging thất bại182207. Các môi trường gần đây/current và DB/backups/updates giữ nguyên.
+
+Đợt chỉnh hòm/tap: dọn riêng venv sinh tự động của144310/165813, giữ source và các môi trường gần nhất/current. Release183654 đã lên, health đúng ID; web17/APK0.1.7 phát hành, alias cũ backup theo hash. Không chạy test tính năng.

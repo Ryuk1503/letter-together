@@ -7,11 +7,13 @@ android {
         applicationId 'com.lettertogether.app'
         minSdk 26
         targetSdk 36
-        versionCode 1
-        versionName '0.1.0'
+        versionCode 11
+        versionName '0.1.10'
+        testInstrumentationRunner 'com.lettertogether.app.NotificationInstrumentation'
         buildConfigField 'String', 'API_HOST', '"lettertogether.alwaysdata.net"'
     }
     buildFeatures { buildConfig true }
+    testBuildType project.findProperty('letterTestBuildType') ?: 'debug'
     sourceSets { main { assets.srcDirs = ['build/generated/letter-assets'] } }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
@@ -32,6 +34,25 @@ android {
         release { signingConfig signingConfigs.release; minifyEnabled false }
         debug { applicationIdSuffix '.debug'; debuggable true }
     }
+    // Only public Android configuration is converted to resources; never a service-account key.
+    def firebaseConfig = rootProject.file('../.secrets/firebase-google-services.json')
+    if (firebaseConfig.exists()) {
+        def config = new groovy.json.JsonSlurper().parse(firebaseConfig)
+        if (config.type == 'service_account' || config.private_key) throw new GradleException('Expected public google-services.json')
+        applicationVariants.all { variant ->
+            def client = config.client.find { it.client_info.android_client_info.package_name == variant.applicationId }
+            if (client) {
+                variant.resValue 'string', 'google_app_id', client.client_info.mobilesdk_app_id
+                variant.resValue 'string', 'google_api_key', client.api_key[0].current_key
+                variant.resValue 'string', 'gcm_defaultSenderId', config.project_info.project_number
+                variant.resValue 'string', 'project_id', config.project_info.project_id
+            } else if (variant.buildType.name == 'release') throw new GradleException('Firebase config missing package ' + variant.applicationId)
+        }
+    }
 }
 
-dependencies { implementation 'androidx.webkit:webkit:1.14.0' }
+dependencies {
+    implementation 'androidx.webkit:webkit:1.14.0'
+    implementation 'androidx.core:core:1.13.0'
+    implementation 'com.google.firebase:firebase-messaging:26.0.0'
+}

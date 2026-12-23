@@ -16,29 +16,58 @@ from deploy_alwaysdata import Deployment
 from web_bundle import files, signing_key
 
 
-def signed_bundle(version, base):
+def zipped(values):
     buffer = io.BytesIO()
-    with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
-        for name, content in sorted(files(version, base).items()):
+    with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
+        for name, content in sorted(values.items()):
             archive.writestr(name, content)
-    data = buffer.getvalue()
-    payload = json.dumps({"version": version, "minNative": 1, "size": len(data), "sha256": hashlib.sha256(data).hexdigest(), "url": base+f"/updates/web-{version}.zip"}, separators=(",",":"), sort_keys=True).encode()
-    signature = signing_key().sign(payload, ec.ECDSA(hashes.SHA256()))
-    envelope = json.dumps({"payload": base64.b64encode(payload).decode(), "signature": base64.b64encode(signature).decode()}, separators=(",",":")).encode()
-    return data, envelope
+    return buffer.getvalue()
+
+
+def release_artifacts(version, base, min_native=1, bases=None):
+    values=files(version,base)
+    data=zipped(values)
+    artifacts={f"web-{version}.zip":data}
+    info={"version":version,"minNative":min_native,"size":len(data),"sha256":hashlib.sha256(data).hexdigest(),"url":base+f"/updates/web-{version}.zip",
+          "files":{name:hashlib.sha256(content).hexdigest() for name,content in sorted(values.items())}}
+    deltas=[]
+    for previous,archive in sorted((bases or {}).items(),reverse=True):
+        if previous>=version:raise ValueError("Delta base must precede the new version")
+        with zipfile.ZipFile(io.BytesIO(archive)) as old:
+            old_names=set(old.namelist())
+            changed={name:content for name,content in values.items() if name not in old_names or old.read(name)!=content}
+        patch=zipped(changed)
+        if len(patch)>=len(data):continue
+        name=f"web-{version}-from-{previous}.zip";artifacts[name]=patch
+        deltas.append({"from":previous,"size":len(patch),"sha256":hashlib.sha256(patch).hexdigest(),"url":base+"/updates/"+name})
+    if deltas:info["deltas"]=deltas
+    payload=json.dumps(info,separators=(",",":"),sort_keys=True).encode()
+    signature=signing_key().sign(payload,ec.ECDSA(hashes.SHA256()))
+    envelope=json.dumps({"payload":base64.b64encode(payload).decode(),"signature":base64.b64encode(signature).decode()},separators=(",",":")).encode()
+    return artifacts,envelope
+
+
+def signed_bundle(version, base, min_native=1):
+    artifacts,envelope=release_artifacts(version,base,min_native)
+    return artifacts[f"web-{version}.zip"],envelope
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--version", type=int, required=True)
     parser.add_argument("--publish", action="store_true")
+    parser.add_argument("--min-native", type=int, default=1)
     args = parser.parse_args()
     deployment = Deployment(load_settings(ROOT / ".env.alwaysdata"))
-    data, manifest = signed_bundle(args.version, deployment.base)
+    if args.min_native < 1:raise ValueError('Minimum native version must be positive')
     directory = ROOT / ".artifacts" / "web-updates"
     directory.mkdir(parents=True, exist_ok=True)
-    archive, envelope = directory / f"web-{args.version}.zip", directory / "manifest.json"
-    archive.write_bytes(data);envelope.write_bytes(manifest)
+    candidates={int(path.stem[4:]):path for path in directory.glob("web-*.zip") if path.stem[4:].isdigit() and int(path.stem[4:])<args.version}
+    bases={version:candidates[version].read_bytes() for version in sorted(candidates,reverse=True)[:3]}
+    artifacts,manifest=release_artifacts(args.version,deployment.base,args.min_native,bases)
+    for name,data in artifacts.items():(directory/name).write_bytes(data)
+    envelope=directory/"manifest.json";envelope.write_bytes(manifest)
+    (directory/f"manifest-{args.version}.json").write_bytes(manifest)
     if not args.publish:
         print("Signed web bundle prepared (not published).")
         return
@@ -54,13 +83,15 @@ def main():
             raise
     destination = deployment.home + "/letter-together-data/updates"
     deployment.ssh(f"from pathlib import Path\nPath({destination!r}).mkdir(parents=True,exist_ok=True)\n")
-    for path, name in ((archive, archive.name + ".incoming"), (envelope, "manifest.json.incoming")):
+    uploads=[(directory/name,name+".incoming") for name in artifacts]+[(envelope,"manifest.json.incoming")]
+    for path, name in uploads:
         subprocess.run(["scp", *deployment.options, str(path), deployment.target + ":" + destination + "/" + name], check=True, timeout=120)
-    deployment.ssh(f"import os\nfrom pathlib import Path\np=Path({destination!r})\nos.replace(p/{(archive.name+'.incoming')!r},p/{archive.name!r})\nos.replace(p/'manifest.json.incoming',p/'manifest.json')\n")
+    moves="\n".join(f"os.replace(p/{(name+'.incoming')!r},p/{name!r})" for name in artifacts)
+    deployment.ssh(f"import os\nfrom pathlib import Path\np=Path({destination!r})\n{moves}\nos.replace(p/'manifest.json.incoming',p/'manifest.json')\n")
     with urlopen(deployment.base+"/updates/manifest.json", timeout=15) as response:
         if response.read() != manifest:
             raise ValueError("Published manifest did not match")
-    print(f"Published signed web version {args.version}; no APK reinstall required.")
+    print(f"Published signed web version {args.version}; requires native versionCode >= {args.min_native}.")
 
 
 if __name__ == "__main__":
